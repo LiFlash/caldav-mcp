@@ -14,7 +14,7 @@
 	"scripts": {
 		"build": "tsc && shx chmod +x dist/*.js",
 		"dev": "tsx --watch --env-file=.env src/index.ts",
-		"prepare": "lefthook install",
+		"prepare": "tsc && shx chmod +x dist/*.js",
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
