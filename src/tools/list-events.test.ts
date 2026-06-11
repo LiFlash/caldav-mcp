@@ -69,6 +69,13 @@ describe("registerListEvents", () => {
 		expect(events[0]).toHaveProperty("summary", "Test Event");
 		expect(events[1]).toHaveProperty("uid", "event-456");
 		expect(events[1]).toHaveProperty("summary", "Another Event");
+
+		// Ask CalDAV to expand recurring events so callers see per-instance
+		// occurrences within the range, not just the series master.
+		expect(mockClient.getEvents).toHaveBeenCalledWith(
+			"/test/calendar/",
+			expect.objectContaining({ expand: true }),
+		);
 	});
 
 	test("includes description and location when present, omits them when absent", async () => {
