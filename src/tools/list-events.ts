@@ -43,6 +43,12 @@ export function registerListEvents(client: CalDAVClient, server: McpServer) {
 			const options = {
 				start: new Date(start),
 				end: new Date(end),
+				// Ask the CalDAV server to expand recurring events into their
+				// individual occurrences within the time range. Without this,
+				// only the master VEVENT of a recurring series is returned —
+				// callers asking "what's on my calendar between X and Y" would
+				// miss every instance whose DTSTART is outside [X,Y].
+				expand: true,
 			};
 			const allEvents = await client.getEvents(calendarUrl, options);
 			const data = allEvents.map((e) => ({

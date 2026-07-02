@@ -60,6 +60,12 @@ describe("registerListEvents", () => {
 			end: "2025-10-31T23:59:59Z",
 		});
 
+		expect(mockClient.getEvents).toHaveBeenCalledWith("/test/calendar/", {
+			start: new Date("2025-10-01T00:00:00Z"),
+			end: new Date("2025-10-31T23:59:59Z"),
+			expand: true,
+		});
+
 		// Parse the response
 		const events = JSON.parse(result.content[0].text);
 
